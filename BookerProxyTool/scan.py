@@ -57,6 +57,8 @@ def scan_handle(args):
                 )
                 print(f"[{'新增' if created else '更新'}] "
                       f'{host}:{port} 耗时 {latency:.2f}s')
+            else:
+                print(f'[失败] {host}:{port}', file=sys.stderr)
             if n_done % 500 == 0 or n_done == total:
                 print(f'进度 {n_done}/{total}，可用 {n_ok}', file=sys.stderr)
     print(f'扫描完成，共 {total} 个组合，可用 {n_ok} 个')
