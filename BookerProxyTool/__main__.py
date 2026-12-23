@@ -6,7 +6,7 @@ import sys
 import logging
 
 from . import __version__
-from . import scan, crawl, forward, test, click
+from . import scan, crawl, forward, test, click, node
 
 
 
@@ -52,6 +52,7 @@ def main():
     forward.reg_subparser(subparsers)
     test.reg_subparser(subparsers)
     click.reg_subparser(subparsers)
+    node.reg_subparser(subparsers)
 
     args = parser.parse_args()
     setup_debug_logging(args)

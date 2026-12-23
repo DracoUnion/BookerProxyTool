@@ -48,3 +48,31 @@ class Proxy(Base):
 
     def __repr__(self):
         return f'<Proxy {self.url()}>'
+
+
+class RemoteNode(Base):
+    """一台可通过 SSH 登录的远程 Linux 主机配置。
+
+    安全约束：不存明文密码。password_env 记录保存密码的环境变量名，
+    key_file 记录本地私钥路径；运行时按 key_file > 密码 的顺序解析凭证。
+    """
+
+    __tablename__ = 'remote_nodes'
+
+    id = Column(Integer, primary_key=True)
+    name = Column(String(64), nullable=False, unique=True)
+    host = Column(String(255), nullable=False)
+    port = Column(Integer, nullable=False, default=22)
+    user = Column(String(64), nullable=False, default='root')
+    password_env = Column(String(64), nullable=True)
+    key_file = Column(String(255), nullable=True)
+    remote_dir = Column(String(255), nullable=False, default='~/bookerproxy')
+    python = Column(String(64), nullable=False, default='python3')
+    task = Column(String(32), nullable=False, default='crawl')
+    interval = Column(Integer, nullable=False, default=300)
+    script_args = Column(String(512), nullable=False, default='')
+    created_at = Column(DateTime, default=datetime.now)
+    updated_at = Column(DateTime, default=datetime.now, onupdate=datetime.now)
+
+    def __repr__(self):
+        return f'<RemoteNode {self.name} {self.host}:{self.port}>'

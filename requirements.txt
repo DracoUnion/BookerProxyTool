@@ -2,3 +2,4 @@ requests[socks]
 sqlalchemy
 flask
 camoufox
+paramiko>=3.4

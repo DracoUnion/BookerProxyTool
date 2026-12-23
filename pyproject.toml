@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "BookerProxyTool"
-version = "2026.10.13.0"
+version = "2026.10.14.0"
 description = "iBooker/DracoUnion 代理工具"
 readme = "README.md"
 license = {text = "SATA"}
@@ -38,6 +38,7 @@ dependencies = [
     "sqlalchemy",
     "flask",
     "camoufox",
+    "paramiko>=3.4",
 ]
 
 [project.urls]

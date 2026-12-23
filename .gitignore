@@ -131,6 +131,7 @@ dmypy.json
 # BookerProxyTool
 proxy.db
 *.db
+fetched/
 
 纯真代理IP库.txt
 .tmp_scan/

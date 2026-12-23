@@ -150,6 +150,37 @@ BookerProxyTool click [url] [-n 次数] [-t 线程数] [--timeout 秒] [--db 文
 BookerProxyTool click https://www.baidu.com -n 3
 ```
 
+### node：管理远程抓取节点
+
+通过 SSH + Paramiko 在多台远程 Linux 主机上后台运行抓取 worker（复用现有
+`crawl`/`scan` 逻辑），并在本地取回结果、可选导入代理库。详见 `doc/node.md`。
+
+```
+BookerProxyTool node add     --name NAME --host HOST [options] [--test]
+BookerProxyTool node list    [NAMES...] [--check]
+BookerProxyTool node start   [NAMES...|all] [--workers N] [--reinstall]
+BookerProxyTool node stop    [NAMES...|all] [--workers N] [--timeout N]
+BookerProxyTool node restart [NAMES...|all]
+BookerProxyTool node result  [NAMES...|all] [--output-dir DIR] [--print] [--import]
+```
+
+密码不入库：用 `--key-file`（私钥）或 `--password-env`（环境变量名）配置；
+`--password` 仅作当次连接测试。`NAMES` 缺省或传 `all` 表示全部节点。
+
+```
+# 添加节点并测试连通与远程前置条件
+export BPT_W1_PW='xxx'
+BookerProxyTool node add --name w1 --host 1.2.3.4 --password-env BPT_W1_PW \
+    --task crawl --script-args "https://example.com/proxies -t 100" --test
+
+# 查看全部节点实时状态
+BookerProxyTool node list --check
+
+# 启动全部节点并取回结果导入本地库
+BookerProxyTool node start all
+BookerProxyTool node result all --import
+```
+
 ## 代理库
 
 默认使用 SQLite 数据库 `proxy.db`，表结构（`proxy` 表）如下：
